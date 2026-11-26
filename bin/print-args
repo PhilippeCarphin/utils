@@ -1,5 +1,9 @@
 #!/usr/bin/env bash
 
-for((i=0;i<$#;i++)); do
-    printf "arg[%d]=%q\n" "${!i}"
+echo "print-args: \$0   = $0"
+echo "print-args: \$#   = $#"
+echo "print-args: args = '$@'"
+i=1
+for arg in "$@" ; do
+    echo "print-args: \$$((i++)) = $arg"
 done
