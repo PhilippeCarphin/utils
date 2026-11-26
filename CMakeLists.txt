@@ -34,8 +34,10 @@ add_custom_target(check COMMAND CTEST_OUTPUT_ON_FAILURE=true ${CMAKE_CTEST_COMMA
 
 set(bash_comp_dir share/bash-completion/completions)
 add_custom_command(OUTPUT ${CMAKE_BINARY_DIR}/${bash_comp_dir}/echo-server.bash
+    DEPENDS libexec/philutils/echo-server.py share/bash-completion/echo-server-compfuncs.bash
     COMMAND mkdir -p ${CMAKE_BINARY_DIR}/${bash_comp_dir}
     COMMAND bash -c \"GENERATE_COMPLETION=1 python3 ${CMAKE_SOURCE_DIR}/bin/echo-server > ${CMAKE_BINARY_DIR}/${bash_comp_dir}/echo-server.bash \"
+    COMMAND cat ${CMAKE_SOURCE_DIR}/share/bash-completion/echo-server-compfuncs.bash >> ${CMAKE_BINARY_DIR}/${bash_comp_dir}/echo-server.bash
 )
 add_custom_target(echo-server-compfile ALL DEPENDS share/bash-completion/completions/echo-server.bash)
 
