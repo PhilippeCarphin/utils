@@ -1,0 +1,11 @@
+# comptest # Required to generate completions but not available on PyPy
+
+# Echo server and its tests
+multipart
+requests
+
+# psmem
+psutil
+
+# p.type
+Pygments
